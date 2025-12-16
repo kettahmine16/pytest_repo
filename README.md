@@ -5,11 +5,8 @@ https://shuuassur.yonote.ru/share/26165e93-b5e4-40b8-8212-c7432d1277bf
 Все классы страниц сформированы в директории \pages и содержат в себе методы работы с необходимыми страницами сайтов, и необходимые локаторы для обозначения элементов страницы. Необходимые страницы заранее импортированы в тесты.
 
 Для тест-рана API-тестов Лабиринта TOKEN не нужен.
-ПЕРЕМЕННЫЕ ДЛЯ ФАЙЛА С АПИ ТЕСТАМИ test_api.py
+ПЕРЕМЕННЫЕ ДЛЯ ТЕСТОВ НАХОДЯТСЯ В ФАЙЛЕ config.json
 
-USER_COOKIE = "UserSes=labkkvh5dbk2t3hnoc; PHPSESSID=8orjpf91q06ke9uln57a7b6iad"
-USER_REQUESTED = "XMLHttpRequest"
-HEADERS = {"user_x-requested-with": f"{USER_REQUESTED}"}
 
 ---------------
 

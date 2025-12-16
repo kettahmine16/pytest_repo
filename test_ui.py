@@ -8,6 +8,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
+import json
+import os
 
 from pages.MainPage import MainPage
 from pages.ResultPage import ResultPage
@@ -16,8 +18,23 @@ from pages.CheckoutPage import CheckoutPage
 from pages.FavouritesPage import FavPage
 
 
+@pytest.fixture(scope="session")
+def config():
+    config_path = os.path.join(os.path.dirname(__file__),
+                                    'config.json')
+    
+    try:
+        with open(config_path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        pytest.fail
+
 @pytest.fixture
-def driver_setup():
+def test_user_data(config):
+    return config["user_data"]
+
+@pytest.fixture
+def driver():
     manager = ChromeDriverManager()
     service = ChromeService(manager.install())
     driver = webdriver.Chrome(service=service)
@@ -90,7 +107,7 @@ def test_add_to_cart():
 "за исключением добавления адреса, что должно вызывать ошибку. Тест проверяет наличие этой самой ошибки.")
 @pytest.mark.ui
 @pytest.mark.negative
-def test_full_order_without_address():
+def test_full_order_without_address(driver, test_user_data):
     driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
     
     main_page = MainPage(driver)
@@ -109,11 +126,10 @@ def test_full_order_without_address():
         cart_page.go_to_cart()
         cart_page.get_order()
 
-    """Тестовые данные несуществующие"""
-    number = "9825676397"
-    name = "Анна"
-    last_name = "Спанакопита"
-    email = "e.a.pochta@gmail.com"
+    number = test_user_data["number"]
+    name = test_user_data["name"]
+    last_name = test_user_data["last_name"]
+    email = test_user_data["email"]
 
     with allure.step("Заполнение полей, выбор способа оплаты и оформление заказа"):
         checkout_page.full_fields(number, name, last_name, email)

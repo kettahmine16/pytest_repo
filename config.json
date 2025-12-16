@@ -1,0 +1,17 @@
+{
+    "user_data": {
+        "number": "9825676397",
+        "name": "Анна",
+        "last_name": "Спанакопита",
+        "email": "e.a.pochta@gmail.com"
+    },
+    
+    "api_config": {
+        "base_url": "https://www.labirint.ru/",
+        "user_cookie": "UserSes=labkkvh5dbk2t3hnoc; PHPSESSID=8orjpf91q06ke9uln57a7b6iad",
+        "user_requested": "XMLHttpRequest",
+        "headers": {
+            "user_x-requested-with": "XMLHttpRequest"
+        }
+    }
+}
